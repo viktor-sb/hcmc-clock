@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaigonTick — Ho Chi Minh City Clock</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-2: #131a33;
+      --accent: #ff6b5e;
+      --accent-2: #ffd166;
+      --text: #f4f6fb;
+      --muted: #97a0bd;
+      --ring: rgba(255, 107, 94, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(1200px 800px at 70% -10%, var(--bg-2), var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card {
+      position: relative;
+      padding: 3.5rem 4rem;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.95rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+    .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 var(--ring);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 var(--ring); }
+      70%  { box-shadow: 0 0 0 14px rgba(255,107,94,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,107,94,0); }
+    }
+    .city {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .tz {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    #time {
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(3rem, 12vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      background: linear-gradient(120deg, var(--accent-2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    #date {
+      margin-top: 1.25rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+    .footer {
+      margin-top: 2rem;
+      font-size: 0.75rem;
+      color: rgba(151,160,189,0.6);
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><span class="dot"></span> SaigonTick</div>
+    <div class="city">Ho Chi Minh City</div>
+    <div class="tz">Indochina Time · UTC+7</div>
+    <div id="time" aria-live="polite">--:--:--</div>
+    <div id="date">—</div>
+    <div class="footer">Live local time, ticking every second</div>
+  </main>
+  <script>
+    var TZ = "Asia/Ho_Chi_Minh";
+    var timeFmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: TZ, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    });
+    var dateFmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: TZ, weekday: "long", year: "numeric", month: "long", day: "numeric"
+    });
+    var timeEl = document.getElementById("time");
+    var dateEl = document.getElementById("date");
+    function tick() {
+      var now = new Date();
+      timeEl.textContent = timeFmt.format(now);
+      dateEl.textContent = dateFmt.format(now);
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
